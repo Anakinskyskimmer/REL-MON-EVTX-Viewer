@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aftershock Diagnostics Report Builder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="workspace">
+      <aside class="setup-panel" aria-label="Report tools">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">A</div>
+          <div>
+            <h1>Diagnostics Report Builder</h1>
+            <p>Red/black report tools for EVTX and Reliability Monitor XML exports.</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Customer name</span>
+          <input id="customer-name" type="text" autocomplete="organization" placeholder="Unknown Customer">
+        </label>
+
+        <section class="tool-panel" aria-label="EVTX XML converter">
+          <h2>EVTX XML to HTML</h2>
+          <p>Use the filtered Error/Critical Event Viewer XML export named <strong>SEH.xml</strong>.</p>
+          <label class="drop-zone compact-drop" id="seh-drop-zone">
+            <input id="seh-file" type="file" accept=".xml,text/xml,application/xml">
+            <span class="drop-icon" aria-hidden="true">SEH</span>
+            <strong>Choose SEH.xml</strong>
+            <small>or drop the EVTX XML export here</small>
+          </label>
+          <div class="actions">
+            <button id="build-seh" class="primary-button" type="button" disabled>Build EVTX report</button>
+          </div>
+        </section>
+
+        <section class="tool-panel" aria-label="Reliability Monitor converter">
+          <h2>Reliability Monitor to HTML</h2>
+          <p>Use the Reliability Monitor XML export named <strong>SRH.xml</strong>.</p>
+          <label class="drop-zone compact-drop" id="srh-drop-zone">
+            <input id="srh-file" type="file" accept=".xml,text/xml,application/xml">
+            <span class="drop-icon" aria-hidden="true">SRH</span>
+            <strong>Choose SRH.xml</strong>
+            <small>or drop the Reliability Monitor XML here</small>
+          </label>
+          <div class="actions">
+            <button id="build-srh" class="primary-button" type="button" disabled>Build RelMon report</button>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button id="download-report" class="secondary-button" type="button" disabled>Download all HTML</button>
+          <button id="clear-report" class="icon-button" type="button" disabled title="Clear current report" aria-label="Clear current report">X</button>
+        </div>
+
+        <div id="status" class="status" role="status">Waiting for SEH.xml or SRH.xml.</div>
+      </aside>
+
+      <section class="report-area" aria-label="Report preview">
+        <div id="empty-state" class="empty-state">
+          <h2>No report loaded</h2>
+          <p>Choose SEH.xml for Event Viewer data, or SRH.xml for Reliability Monitor data.</p>
+        </div>
+
+        <article id="report-preview" class="report-preview" hidden></article>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
